@@ -3,7 +3,7 @@ import { PaymentMethod } from '../payment.enum.js';
 
 export class DepositDto {
   @IsNumber()
-  @Min(0)
+  @Min(1)
   amount: number;
 
   @IsEnum(Object.values(PaymentMethod))

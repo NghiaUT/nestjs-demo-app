@@ -2,14 +2,12 @@ import {
   Injectable,
   CanActivate,
   ExecutionContext,
-  Logger,
   ForbiddenException,
-  BadRequestException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Request } from 'express';
 import { Observable } from 'rxjs';
-import { Role } from '../decorators/role.decorator.js';
+import { ROLES_KEY } from '../decorators/role.decorator.js';
 import { User } from '../../user/types/user.type.js';
 
 @Injectable()
@@ -18,7 +16,7 @@ export class RoleGuard implements CanActivate {
   canActivate(
     context: ExecutionContext,
   ): boolean | Promise<boolean> | Observable<boolean> {
-    const requiredRoles = this.reflector.getAllAndOverride(Role, [
+    const requiredRoles = this.reflector.getAllAndOverride(ROLES_KEY, [
       context.getHandler(),
       context.getClass(),
     ]);

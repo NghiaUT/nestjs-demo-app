@@ -26,10 +26,13 @@ export class OrderService {
     // 1. Gộp số lượng để tránh gửi trùng id và sorting để tránh deadlock.
     const qtyByProduct = new Map<string, number>();
     for (const { productId, quantity } of dto.items) {
-      qtyByProduct.set(productId, (qtyByProduct.get(productId) ?? 0) + 1);
+      qtyByProduct.set(
+        productId,
+        (qtyByProduct.get(productId) ?? 0) + quantity,
+      );
     }
     const productIds = [...qtyByProduct.keys()].sort((a, b) =>
-      b.localeCompare(a),
+      a.localeCompare(b),
     );
 
     return this.dataSource.transaction(async (manager) => {

@@ -21,7 +21,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { SnakeNamingStrategy } from 'typeorm-naming-strategy';
 import { DatabaseModule } from './infrastructure/database/database.module.js';
 import { CacheModule } from './infrastructure/cache/cache.module.js';
-import { AuthenticationModule } from '@nestjs/authentication';
+import { JwtAuthGuard } from './common/guards/jwt.guard.js';
 
 @Module({
   imports: [
@@ -59,12 +59,6 @@ import { AuthenticationModule } from '@nestjs/authentication';
         synchronize: false, // False, luôn sử dụng migration
       }),
     }),
-    AuthenticationModule.forRoot({
-      session: {
-        absoluteTtl: '14d',
-        idleTtl: '3d',
-      },
-    }),
     OrderModule,
     UserModule,
     AuthModule,
@@ -81,10 +75,14 @@ import { AuthenticationModule } from '@nestjs/authentication';
     //   provide: APP_GUARD,
     //   useClass: JwtAuthorizationGuard,
     // },
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
   ],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
-    // consumer.apply(VersionMiddleware).forRoutes('/users');
+    consumer.apply(VersionMiddleware).forRoutes('/users');
   }
 }

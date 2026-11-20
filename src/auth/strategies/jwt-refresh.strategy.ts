@@ -17,7 +17,7 @@ export class JwtRefreshStrategy extends PassportStrategy(
       passReqToCallback: true,
     });
   }
-  validate(req: Request, payload: { sub: number; email: string }) {
+  validate(req: Request, payload: { sub: string; email: string }) {
     return {
       userId: payload.sub,
       email: payload.email,

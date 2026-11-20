@@ -7,7 +7,6 @@ import { LoginRequestDto } from './dto/request.dto.js';
 import { CreateUserDto } from '../user/dto/create-user.dto.js';
 import { User } from '../user/schemas/user.schema.js';
 import { UserRepository } from '../user/repositories/user.repository.js';
-import { PasswordHasher } from '@nestjs/authentication';
 import { AppConfigService } from '../config/config.service.js';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
@@ -15,6 +14,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { RefreshToken } from '../user/schemas/refresh-token.schema.js';
 import { Model } from 'mongoose';
 import { createHash, timingSafeEqual } from 'crypto';
+import { PasswordHasher } from './password-hasher.service.js';
 
 type ReturnUser = Omit<User, 'passwordHash' | 'balance'>;
 @Injectable()
@@ -116,11 +116,7 @@ export class AuthService {
   }
 
   async logout(userId: string) {
-    await this.refreshTokenRepo.findOneAndUpdate(
-      { userId },
-      { revoked: true },
-      { new: true },
-    );
+    await this.refreshTokenRepo.updateMany({ userId }, { revoked: true });
   }
 
   private async signTokens(userId: string, email: string) {

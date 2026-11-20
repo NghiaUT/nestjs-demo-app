@@ -14,10 +14,11 @@ import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
 import { JwtStrategy } from './strategies/jwt.strategy.js';
 import { JwtRefreshStrategy } from './strategies/jwt-refresh.strategy.js';
+import { PasswordHasher } from './password-hasher.service.js';
 
 @Module({
   controllers: [AuthController],
-  providers: [AuthService, SessionAuth, JwtStrategy, JwtRefreshStrategy],
+  providers: [AuthService, JwtStrategy, JwtRefreshStrategy, PasswordHasher],
   imports: [
     UserModule,
     MongooseModule.forFeature([

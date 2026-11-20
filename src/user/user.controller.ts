@@ -35,7 +35,7 @@ import { AppConfigService } from '../config/config.service.js';
 // import { Public } from '../common/decorators/public.decorator.js';
 import { User } from './schemas/user.schema.js';
 import { RoleGuard } from '../common/guards/role.guard.js';
-import { Role } from '../common/decorators/role.decorator.js';
+import { Roles } from '../common/decorators/role.decorator.js';
 import { APP_VER } from '../common/constants/constants.js';
 import { JwtAuthGuard } from '../common/guards/jwt.guard.js';
 import { Public } from '@nestjs/authentication';
@@ -62,7 +62,7 @@ export class ParamQueryDto {
 
 @Public()
 @UseInterceptors(TimeoutInterceptor)
-// @UseGuards(JwtAuthorizationGuard)
+@UseGuards(JwtAuthorizationGuard)
 @Controller('users')
 export class UserController {
   logger = new Logger(UserController.name);
@@ -72,16 +72,9 @@ export class UserController {
     @Inject(APP_VER) private readonly appVersion: Record<string, string>,
   ) {}
 
-  // @Post()
-  // async create(@Body() createUserDto: CreateUserDto) {
-  //   return await this.userService.create(createUserDto);
-  // }
-
   @Get()
-  @UseGuards(OwnershipGuard)
-  // @UseInterceptors(ExcludeNullInterceptor)
-  // @Public()
-  @UseGuards(JwtAuthGuard)
+  @Roles(Department.ADMIN)
+  @UseGuards(RoleGuard)
   async findAll(@Query() params: ParamQueryDto) {
     console.log(
       `App Version: ${this.appVersion.version} + ${this.appVersion.appName}`,
@@ -91,20 +84,17 @@ export class UserController {
   }
 
   @Get(':id')
-  @UseGuards(JwtAuthGuard, RoleGuard)
-  @Role(['ADMIN', 'SUPPORT'])
   findOne(@Param('id') id: string) {
     return this.userService.findOne(id);
   }
 
   @Patch(':id')
-  @UseGuards(OwnershipGuard)
   update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.userService.update(id, updateUserDto);
   }
 
   @UseGuards(RoleGuard)
-  @Role(['ADMIN'])
+  @Roles(Department.ADMIN)
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.userService.remove(id);
