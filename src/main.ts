@@ -7,10 +7,29 @@ import { LoggingInterceptor } from './common/interceptors/logging.interceptor.js
 import { HttpExcpetionFilter } from './common/filters/http-exception.filter.js';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor.js';
 import { MongoseExceptionFilter } from './common/filters/mongoose-exception.filter.js';
+import {
+  DocumentBuilder,
+  SwaggerDocumentOptions,
+  SwaggerModule,
+} from '@nestjs/swagger';
 
 async function bootstrap() {
   const logger = new Logger(bootstrap.name);
   const app = await NestFactory.create(AppModule);
+  const config = new DocumentBuilder()
+    .setTitle('NestJS Demo API')
+    .setDescription(
+      'NestJS Demo example some APIS, using TypeORM (PostgreSQL) and Mongoose(MongoDB)',
+    )
+    .setVersion('1.0')
+    .addTag('example')
+    .build();
+  const options: SwaggerDocumentOptions = {
+    operationIdFactory: (controllerKey: string, methodKey: string) => methodKey,
+  };
+  const documentFactory = () =>
+    SwaggerModule.createDocument(app, config, options);
+  SwaggerModule.setup('docs', app, documentFactory);
   app.useGlobalPipes(
     new ValidationPipe({
       transform: true,
@@ -23,11 +42,23 @@ async function bootstrap() {
     new LoggingInterceptor(),
     new TransformInterceptor(),
   );
-  app.use(helmet());
-  app.use((req: Request, res: Response, next: NextFunction) => {
-    logger.debug('===TRIGGER GLOBAL MIDDLEWARE===');
-    next();
-  });
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: [`'self'`],
+          styleSrc: [`'self'`, `'unsafe-inline'`],
+          imgSrc: [`'self'`, 'data:', 'validator.swagger.io'],
+          scriptSrc: [`'self'`, `https:`, `'unsafe-inline'`],
+        },
+      },
+    }),
+  );
+  // app.use((req: Request, res: Response, next: NextFunction) => {
+  //   logger.debug('===TRIGGER GLOBAL MIDDLEWARE===');
+  //   next();
+  // });
+
   app.enableShutdownHooks();
 
   await app.listen(process.env.PORT ?? 3000);
