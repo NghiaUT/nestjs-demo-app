@@ -11,8 +11,10 @@ import {
 } from '@nestjs/common';
 import { OrderService } from './order.service.js';
 import { CreateOrderDto } from './dto/create-order.dto.js';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('orders')
+@ApiBearerAuth('bearer')
 export class OrderController {
   constructor(private readonly orderService: OrderService) {}
 

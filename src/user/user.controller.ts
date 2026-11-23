@@ -39,6 +39,7 @@ import { Roles } from '../common/decorators/role.decorator.js';
 import { APP_VER } from '../common/constants/constants.js';
 import { JwtAuthGuard } from '../common/guards/jwt.guard.js';
 import { Public } from '@nestjs/authentication';
+import { ApiBearerAuth, ApiHeader } from '@nestjs/swagger';
 
 export class ParamQueryDto {
   @IsOptional()
@@ -61,8 +62,13 @@ export class ParamQueryDto {
 }
 
 @Public()
+@ApiHeader({
+  name: 'x-app-version',
+  description: 'App version must be 2.0.0 for new access',
+})
+@ApiBearerAuth('bearer')
 @UseInterceptors(TimeoutInterceptor)
-@UseGuards(JwtAuthorizationGuard)
+// @UseGuards(JwtAuthorizationGuard)
 @Controller('users')
 export class UserController {
   logger = new Logger(UserController.name);

@@ -15,7 +15,9 @@ import { type User } from '../user/types/user.type.js';
 import { JwtRefreshGuard } from '../common/guards/jwt-refresh.guard.js';
 import { JwtAuthGuard } from '../common/guards/jwt.guard.js';
 import { Public } from '../common/decorators/public.decorator.js';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
+@ApiBearerAuth('bearer')
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}

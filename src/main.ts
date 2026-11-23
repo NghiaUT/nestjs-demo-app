@@ -22,7 +22,14 @@ async function bootstrap() {
       'NestJS Demo example some APIS, using TypeORM (PostgreSQL) and Mongoose(MongoDB)',
     )
     .setVersion('1.0')
-    .addTag('example')
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+      },
+      'bearer',
+    )
     .build();
   const options: SwaggerDocumentOptions = {
     operationIdFactory: (controllerKey: string, methodKey: string) => methodKey,
@@ -54,10 +61,11 @@ async function bootstrap() {
       },
     }),
   );
-  // app.use((req: Request, res: Response, next: NextFunction) => {
-  //   logger.debug('===TRIGGER GLOBAL MIDDLEWARE===');
-  //   next();
-  // });
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    logger.debug('===TRIGGER GLOBAL MIDDLEWARE===');
+    // console.log(req);
+    next();
+  });
 
   app.enableShutdownHooks();
 
