@@ -17,7 +17,7 @@ export class User {
   @Prop({ required: true, min: 0, max: 90 })
   age: number;
 
-  @Prop({ required: true, enum: Object.values(Department) })
+  @Prop({ type: String, required: true, enum: Object.values(Department) })
   department: Department;
 
   @Prop({ default: false })

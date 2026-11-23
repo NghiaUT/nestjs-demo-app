@@ -6,7 +6,7 @@ export type PaymentDocument = HydratedDocument<Payment>;
 
 @Schema({ timestamps: true })
 export class Payment {
-  @Prop({ required: true, enum: Object.values(PaymentMethod) })
+  @Prop({ type: String, required: true, enum: Object.values(PaymentMethod) })
   method: PaymentMethod;
 
   @Prop({ required: true, min: 1 })
@@ -16,6 +16,7 @@ export class Payment {
   userId: string;
 
   @Prop({
+    type: String,
     required: true,
     enum: Object.values(PaymentStatus),
     default: PaymentStatus.PENDING,
@@ -23,6 +24,7 @@ export class Payment {
   status: PaymentStatus;
 
   @Prop({
+    type: String,
     required: true,
     enum: Object.values(PaymentType),
     default: PaymentType.PAY,
