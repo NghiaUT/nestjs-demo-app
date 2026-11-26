@@ -4,7 +4,9 @@ import { CreatePaymentDto } from './dto/create-payment.dto.js';
 import { TransferMoneyDto } from './dto/transfer-payment.dto.js';
 import { DepositDto } from './dto/deposit.dto.js';
 import { WithdrawDto } from './dto/withdraw.dto.js';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
+@ApiBearerAuth('bearer')
 @Controller('payments')
 export class PaymentController {
   constructor(private readonly paymentService: PaymentService) {}

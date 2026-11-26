@@ -7,6 +7,7 @@ import {
   IsString,
 } from 'class-validator';
 import { Department } from '../entities/user.entity.js';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateUserDto {
   @IsString()
@@ -19,6 +20,11 @@ export class CreateUserDto {
   @IsNumber()
   age: number;
 
+  @ApiProperty({
+    default: Department.IT,
+    description: 'Phòng ban đi kèm quyền hạn User',
+    enum: Department,
+  })
   @IsEnum(Object.values(Department))
   department: Department;
 
