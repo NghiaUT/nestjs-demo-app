@@ -8,6 +8,7 @@ import { AppConfigService } from './config.service.js';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
+      envFilePath: process.env.NODE_ENV === 'test' ? '.env.test.local' : '.env',
       load: [configuration],
     }),
   ],

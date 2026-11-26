@@ -1,7 +1,11 @@
-import 'dotenv/config';
+import { config } from 'dotenv';
 import { DataSource } from 'typeorm';
 import { SnakeNamingStrategy } from 'typeorm-naming-strategy';
 import configuration from '../config/configuration.js';
+
+config({
+  path: process.env.NODE_ENV?.trim() === 'test' ? '.env.test.local' : '.env',
+});
 
 export default new DataSource({
   type: 'postgres',
