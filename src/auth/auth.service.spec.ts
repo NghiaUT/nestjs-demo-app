@@ -108,6 +108,8 @@ describe('AuthService', () => {
     service = module.get<AuthService>(AuthService);
   });
 
+  // afterEach(() => jest.resetAllMocks());
+
   it('should be defined', () => {
     expect(service).toBeDefined();
   });
@@ -256,7 +258,9 @@ describe('AuthService', () => {
         .mockResolvedValueOnce('refresh-token');
       await service.login(dto);
 
-      expect(passwordHasher.hash).toHaveBeenCalledWith(dto.password);
+      const spy = jest.spyOn(passwordHasher, 'hash');
+      expect(spy).toHaveBeenCalledWith(dto.password);
+      // expect(passwordHasher.hash).toHaveBeenCalledWith(dto.password);
       expect(userRepository.updatePasswordHash).toHaveBeenCalledWith(
         'user-1',
         'new-hash',

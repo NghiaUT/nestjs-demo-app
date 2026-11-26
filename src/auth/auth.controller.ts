@@ -32,6 +32,7 @@ export class AuthController {
     return this.authService.register(registerRequestDto);
   }
 
+  @Public()
   @UseGuards(JwtRefreshGuard)
   @Post('refresh')
   refresh(@Req() req: { user: { userId: string; refreshToken: string } }) {
